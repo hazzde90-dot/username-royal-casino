@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";import {z} from "zod";import {getSession} from "@/lib/auth";import {prisma} from "@/lib/prisma";
+const schema=z.object({userId:z.string().min(1),blocked:z.boolean()});
+export async function POST(req:Request){const s=await getSession();if(!s||s.role!=="ADMIN")return NextResponse.json({error:"غير مصرح."},{status:403});try{const d=schema.parse(await req.json());const u=await prisma.user.findUnique({where:{id:d.userId},select:{role:true}});if(!u||u.role!=="PLAYER")return NextResponse.json({error:"اللاعب غير موجود."},{status:404});await prisma.user.update({where:{id:d.userId},data:{isBlocked:d.blocked}});return NextResponse.json({ok:true});}catch{return NextResponse.json({error:"تعذر تحديث الحساب."},{status:400});}}
