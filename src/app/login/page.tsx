@@ -1,0 +1,5 @@
+"use client";
+import {useState} from "react";
+export default function Login(){const[email,setEmail]=useState("");const[password,setPassword]=useState("");const[error,setError]=useState("");const[busy,setBusy]=useState(false);
+async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});const d=await r.json();setBusy(false);if(r.ok)location.href=d.redirect;else setError(d.error||"تعذر الدخول");}
+return <main className="shell"><a className="logo" href="/">ROYAL CASINO</a><form className="form-card" onSubmit={submit}><h1>تسجيل الدخول</h1><label>البريد الإلكتروني</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/><label>كلمة المرور</label><input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/>{error&&<p className="error">{error}</p>}<button className="btn" disabled={busy}>{busy?"جارٍ الدخول...":"دخول"}</button><p className="muted">ليس لديك حساب؟ <a className="text-link" href="/register">أنشئ حساباً مجانياً</a></p></form></main>}
