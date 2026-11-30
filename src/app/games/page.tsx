@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {getSession} from "@/lib/auth";import GameRoom from "./GameRoom";
+export default async function Games(){const s=await getSession();if(!s)redirect("/login");if(s.role!=="PLAYER")redirect("/admin");return <main className="shell"><a className="logo" href="/dashboard">ROYAL CASINO</a><GameRoom/></main>}
